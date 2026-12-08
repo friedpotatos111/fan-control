@@ -61,7 +61,7 @@ jobs:
       - name: Install desktop dependencies
         run: npm install --no-audit --no-fund
       - name: Build desktop application
-        run: npm run ${{ matrix.command }}
+        run: npm run ${{ matrix.command }} -- --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: FanControl-${{ matrix.target }}
