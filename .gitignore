@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+build/
+dist/
+*.spec
+node_modules/
+agent-dist/
+desktop-dist/
