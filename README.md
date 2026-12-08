@@ -4,13 +4,13 @@ Fan Control es un programa de escritorio con ventana propia, instaladores para W
 
 ## Descargas
 
-Cuando se publique una versión, aparecerán los paquetes en la sección **Releases** de GitHub:
+Los paquetes aparecen en la sección **Releases → Assets** de GitHub:
 
 - Windows 10/11: ejecutable portátil `FanControl-windows-x64.exe`.
 - Ubuntu/Linux x64: `FanControl-linux-x64.AppImage`.
 - macOS Apple Silicon: `FanControl-macos-arm64.dmg` o `.zip`.
 
-La compilación de GitHub Actions produce esos paquetes al publicar una etiqueta `v*`.
+La compilación de GitHub Actions produce esos paquetes al publicar una etiqueta `v*`. Para regenerar los instaladores de una versión ya creada, abre **Actions → Build desktop downloads → Run workflow**, selecciona `main` y escribe la etiqueta existente en `release_tag` (por ejemplo, `v0.1.0`). Al terminar, los paquetes quedan en **Releases → Assets**.
 
 ## Compatibilidad del hardware
 
@@ -49,11 +49,11 @@ Para compilar localmente, primero genera el ejecutable del agente con PyInstalle
 
 ## Publicar en GitHub
 
-La fuente de esta app está publicada en [friedpotatos111/fan-control](https://github.com/friedpotatos111/fan-control). Después de subir cambios, publica una etiqueta para que Actions compile y adjunte los instaladores:
+La fuente de esta app está publicada en [friedpotatos111/fan-control](https://github.com/friedpotatos111/fan-control). Para crear una versión nueva, compara primero los cambios con la última etiqueta y confirma el lanzamiento. Después publica la nueva etiqueta para que Actions compile y adjunte los instaladores:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 La licencia del código de este proyecto es MIT; consulta [LICENSE](LICENSE).
