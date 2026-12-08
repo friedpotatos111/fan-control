@@ -18,6 +18,7 @@ function selectedFan() { return fans.find(fan => fan.id === selectedFanId); }
 function setMetric(id, value, fallback) { document.querySelector(id).textContent = value == null ? fallback : Number(value).toLocaleString('en-US', {maximumFractionDigits: 0}); }
 function paintFanList() {
   fanList.replaceChildren();
+  document.querySelector('.fans-label span').textContent = agent?.connected ? String(fans.length) : '—';
   if (!agent?.connected || !fans.length) {
     const item = document.createElement('div'); item.className = 'fan-item active';
     item.innerHTML = '<span class="fan-icon">⟳</span><span><b>Sin hardware conectado</b><small>Inicia el agente local</small></span><i class="status-dot" style="background:#8c6b51"></i>';
