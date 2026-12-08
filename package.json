@@ -1,0 +1,29 @@
+{
+  "name": "fan-control-desktop",
+  "version": "0.1.0",
+  "description": "Desktop fan monitoring and control app",
+  "main": "desktop/main.cjs",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable",
+    "dist:linux": "electron-builder --linux AppImage",
+    "dist:mac": "electron-builder --mac dmg zip"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.fancontrol.desktop",
+    "productName": "Fan Control",
+    "directories": {"output": "desktop-dist"},
+    "files": ["desktop/**/*", "package.json"],
+    "extraResources": [{"from": "agent-dist", "to": "agent", "filter": ["**/*"]}],
+    "asar": true,
+    "win": {"target": ["portable"], "artifactName": "FanControl-windows-x64.${ext}"},
+    "linux": {"target": ["AppImage"], "category": "Utility", "artifactName": "FanControl-linux-x64.${ext}"},
+    "mac": {"target": ["dmg", "zip"], "category": "public.app-category.utilities", "artifactName": "FanControl-macos-arm64.${ext}"}
+  }
+}
